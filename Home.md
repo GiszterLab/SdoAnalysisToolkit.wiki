@@ -1,3 +1,5 @@
+![SAT_Logo](https://github.com/user-attachments/assets/5fcba35f-3e74-4b92-9eaf-55e89a3d8bed)
+
 Welcome to the ___SDO Analysis Toolkit___ wiki!
 
 The objective of this wiki is to provide a user with instructions for installation of the toolkit and performing SDO Analysis on physiological data.
@@ -8,7 +10,11 @@ The objective of this wiki is to provide a user with instructions for installati
 
 ## Download
 
+
+
 ## Installation
+
+[[Installation|https://github.com/GiszterLab/SdoAnalysisToolkit/wiki/Installation]]
 
 ## Execution
 
