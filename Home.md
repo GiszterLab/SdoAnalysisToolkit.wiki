@@ -8,6 +8,12 @@ The objective of this wiki is to provide a user with instructions for installati
 
 ## Requirements
 
+Matlab 2023 or Newer
+
+Statistics and Machine Learning Toolbox
+
+Digital Signal Processing Toolbox (Optional, for filtering)
+
 ## Download
 
 
