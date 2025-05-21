@@ -25,29 +25,29 @@ If you have the Parallel Computing Toolbox installed and set up on your computer
 ### 5. **Select SDO Estimation Method**
 ![03_sdoMethod](https://github.com/user-attachments/assets/c7dfe965-65e4-477f-88f3-fda26d260177)
 
-Here you can select the method used to estimate the SDO. Multiple matrices could theoretically satisfy the constraints on the SDO. Different methods emphasize different features of the matrix. We recommend using the 'Exact' (Linear) method for initial analysis, as it is both fast and exact. 
+Here you can select the method used to estimate the SDO. The SDO matrix is often not uniquely defined from the prespike/postspike data, so multiple matrices could theoretically satisfy the constraints on the SDO. Different methods emphasize different features of the matrix. However, we recommend using the 'Exact' (Direct Linear) method for initial analysis, as it is both fast and exact. This is the method which we used in the original paper.  
 
 ### 6. Populate xtDataCell and ppDataCell Classes with Data
 ![04_xtdc_ppdc_populate](https://github.com/user-attachments/assets/c96f1d03-9104-4ae4-865a-77732f52ea16)
 
 (This step is handled by the live-script. If you are writing your own custom analysis scripts, these are the steps you will need to replicate.)
 
-The `ppdc.shuffle` method is merely done for demonstration purposes -- if not performed here, ppdc will be shuffled during computing the SDOs. 
+The `ppdc.shuffle` method is merely done for demonstration purposes -- if not performed here, ppdc will be shuffled during computing the SDOs.
 
 If not performed here, the 'xtdc.discretize' method will be performed during the computing of SDOs. We recommend discretizing here, so that the discretized signal can be plotted and evaluated for sufficient granularity and distribution of states prior to SDO analysis. 
 
 ### 7. Compute the SDOs
 ![05_smmCompute](https://github.com/user-attachments/assets/d66d1f9e-8989-4854-b3ff-c25fa4c83ed6)
 
-Generate an empty instance of the 'sdoMultiMat' class. If there are certain parameters to apply to the SDO analysis other than default, set them prior to performing SDO analysis. 
+Generate an empty instance of the 'sdoMultiMat' class. If there are certain parameters to apply to the SDO analysis other than default, set them  (i.e., as properties of the 'sdoMultiMat' class) prior to performing SDO analysis. 
 
-Use the `smm.compute(xtdc,ppdc)` command to generate SDOs within an sdoMultiMat class instance (smm), passing an instance of xtDataCell (xtdc) and ppDataCell (ppdc). There are many parameters which can be passed to this command, including the method used. If not passed, the SDOs will be generated with default parameters.
+Use the class  method '.compute', as the `smm.compute(xtdc,ppdc)` command, to generate SDOs (including background and shuffled SDOs) within an sdoMultiMat class instance (smm), passing an instance of xtDataCell (xtdc) and ppDataCell (ppdc). There are additional parameters which can be passed to this command, including the SDO-estimation method used. (This includes an option for background-subtraction, which isolates the effect of a spike as the difference between the background-predicted change in probability vs. those observed around spiking events.) If additional parameters are not passed to the compute method, the SDOs will be generated with default parameters.
 
 
 ![05_smmCompute-b](https://github.com/user-attachments/assets/1f0df4ca-c2c3-4bb6-abe9-106ce89abd09)
  
-The speed of calculations depends on the SDO method used, the size of the data, the number of shuffles, the and the use of parallel computing. 
-The console will print update notifications as it completes.  
+The speed of calculations depends on the SDO method used, the size of the data, the number of shuffles, the number of states, and the use of parallel computing. 
+The console will print update notifications as it completes and can be used to estimate total time. 
 
 ## 8. Screen for Significant Spike-Signal Relationships
 ![06_evaluateSignificance](https://github.com/user-attachments/assets/d050b891-a50d-4650-8d68-9a9aace7e835)
